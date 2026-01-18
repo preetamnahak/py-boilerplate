@@ -1,0 +1,42 @@
+meta:
+  id: worker.local
+  version: 1.0.0
+log:
+  level: INFO
+api:
+  host: 0.0.0.0
+  port: 8002
+redis:
+  host: localhost
+  port: 6379
+otel:
+  grpc:
+    endpoint: http://localhost:4317
+storage:
+  minio:
+    endpoint: localhost:9000
+    access_key: user
+    secret_key: password
+    bucket: models
+database:
+  mongo:
+    host: 65.1.237.188
+    port: 27017
+    dbname: uptime
+    user: mldevserver
+    password: Uptime@975
+cache:
+  queue: atlas_job
+orchestrator:
+  scheduler:
+    poll_interval_seconds: 5
+  locker:
+    ttl_seconds: 30
+    watchdog_interval_seconds: 5
+event:
+  system:
+    id: worker.local
+  address: nats://localhost:4222
+  work:
+    subject: work.*
+    queue: work.all
